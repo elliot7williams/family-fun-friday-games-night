@@ -12640,7 +12640,7 @@ namespace Lea.Engine
             var value = node.K == "textarea" ? RawText(node).Trim() : node.Av("value");
             if (node.K == "button" && value.Length == 0) value = buttonText;
             if (kind == "file") value = "";
-            if ((kind == "checkbox" || kind == "radio") && value.Length == 0) value = "on";
+            if ((kind == "checkbox" || kind == "radio") && !node.A.ContainsKey("value")) value = "on";
             if (kind == "color" && !Regex.IsMatch(value, "^#[0-9a-f]{6}$", RegexOptions.IgnoreCase)) value = "#000000";
             if (kind == "range" && value.Length == 0) value = RangeDefault(node.Av("min"), node.Av("max"));
 
